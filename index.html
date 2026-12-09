@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Portal - Fees</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f4f6f9;
+            color: #333;
+        }
+
+        /* Top Blue Header */
+        .top-bar {
+            background: linear-gradient(90deg, #1b4f72 0%, #2874a6 100%);
+            color: white;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        .logo-badge {
+            background: #fff;
+            color: #1b4f72;
+            width: 24px;
+            height: 24px;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 12px;
+        }
+
+        .header-icons {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-left: 20px;
+        }
+
+        .icon-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Breadcrumb Bar */
+        .breadcrumb-bar {
+            background: #ffffff;
+            padding: 10px 16px;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 13px;
+            color: #64748b;
+        }
+
+        .hamburger {
+            font-size: 16px;
+            cursor: pointer;
+            color: #334155;
+        }
+
+        .breadcrumb-bar span.active {
+            color: #1e293b;
+            font-weight: 500;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 900px;
+            margin: 15px auto;
+            padding: 0 10px;
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+            padding: 20px;
+            border: 1px solid #e2e8f0;
+        }
+
+        /* Page Title */
+        .page-title {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 16px;
+            font-weight: 700;
+            color: #1e293b;
+        }
+
+        .title-accent {
+            width: 3px;
+            height: 16px;
+            background-color: #1b4f72;
+            border-radius: 2px;
+        }
+
+        .page-subtitle {
+            font-size: 12px;
+            color: #64748b;
+            margin-top: 4px;
+            margin-bottom: 16px;
+        }
+
+        /* Student Info Banner */
+        .student-box {
+            background-color: #f0f9ff;
+            border: 1px solid #bae6fd;
+            border-radius: 6px;
+            padding: 12px 15px;
+            margin-bottom: 16px;
+        }
+
+        .student-name {
+            font-size: 14px;
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        .student-meta {
+            font-size: 11px;
+            color: #475569;
+            margin-top: 3px;
+            letter-spacing: 0.3px;
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .tab {
+            padding: 8px 14px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            border: 1px solid #e2e8f0;
+            background-color: #f8fafc;
+            color: #64748b;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .tab.active {
+            background-color: #3b5998;
+            color: #ffffff;
+            border-color: #3b5998;
+        }
+
+        /* Yellow Notice Box */
+        .alert-box {
+            background-color: #fef9c3;
+            border: 1px solid #fde047;
+            color: #854d0e;
+            padding: 10px 14px;
+            border-radius: 6px;
+            font-size: 12px;
+            margin-bottom: 18px;
+        }
+
+        /* Academic Session Filter */
+        .filter-group {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            max-width: 450px;
+        }
+
+        .filter-label {
+            background-color: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-right: none;
+            padding: 8px 12px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #334155;
+            border-radius: 6px 0 0 6px;
+            white-space: nowrap;
+        }
+
+        .filter-select {
+            flex: 1;
+            padding: 8px 12px;
+            border: 1px solid #cbd5e1;
+            font-size: 13px;
+            color: #1e293b;
+            background-color: #fff;
+            outline: none;
+        }
+
+        .load-btn {
+            background-color: #0ea5e9;
+            color: white;
+            border: none;
+            padding: 9px 16px;
+            font-size: 12px;
+            font-weight: 600;
+            border-radius: 0 6px 6px 0;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .load-btn:hover {
+            background-color: #0284c7;
+        }
+
+        /* Fee Details Card */
+        .fee-card {
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 16px;
+            background-color: #ffffff;
+        }
+
+        .fee-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 14px;
+        }
+
+        .fee-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: #1e293b;
+        }
+
+        .fee-session {
+            font-size: 12px;
+            color: #64748b;
+            margin-top: 2px;
+        }
+
+        .status-badge {
+            background-color: #f1f5f9;
+            color: #475569;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .amount-box {
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 12px 15px;
+            max-width: 280px;
+            margin-bottom: 16px;
+            background-color: #fafafa;
+        }
+
+        .amount-label {
+            font-size: 10px;
+            font-weight: 700;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .amount-value {
+            font-size: 15px;
+            font-weight: 700;
+            color: #0f172a;
+            margin-top: 4px;
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .rrr-btn {
+            background-color: #d99b26;
+            color: white;
+            border: none;
+            padding: 9px 16px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .rrr-btn:hover {
+            background-color: #b47d19;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Navigation -->
+    <div class="top-bar">
+        <div class="logo-area">
+            <div class="logo-badge">SP</div>
+            <span>Student Portal</span>
+        </div>
+        <div class="header-icons">
+            <button class="icon-btn" title="Theme">☀</button>
+            <button class="icon-btn" title="Profile">👤</button>
+        </div>
+    </div>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb-bar">
+        <span class="hamburger">☰</span>
+        <span>Dashboard / <span class="active">Fees</span></span>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="card">
+            <div class="page-title">
+                <div class="title-accent"></div>
+                <span>Fees</span>
+            </div>
+            <p class="page-subtitle">Tuition, alumni fee, graduation levy, and memorabilia payments.</p>
+
+            <!-- Student Info -->
+            <div class="student-box">
+                <div class="student-name">Matthew Ojonugwa EKPAH</div>
+                <div class="student-meta">202690002042HE | COMPUTER SCIENCE</div>
+            </div>
+
+            <!-- Navigation Tabs -->
+            <div class="tabs">
+                <button class="tab active">💳 Tuition Fee</button>
+                <button class="tab">🎓 Alumni Fee</button>
+                <button class="tab">🏛 Graduation Levy</button>
+                <button class="tab">🎁 Memorabilia</button>
+            </div>
+
+            <!-- Yellow Notice -->
+            <div class="alert-box">
+                Alumni fee, graduation levy, and memorabilia will be available after a final year course registration record is found.
+            </div>
+
+            <!-- Session Selector -->
+            <div class="filter-group">
+                <div class="filter-label">Academic Session</div>
+                <select class="filter-select">
+                    <option value="2026/2027" selected>2026/2027</option>
+                    <option value="2025/2026">2025/2026</option>
+                </select>
+                <button class="load-btn">↻ Load</button>
+            </div>
+
+            <!-- Fee Payment Card -->
+            <div class="fee-card">
+                <div class="fee-card-header">
+                    <div>
+                        <div class="fee-title">Tuition Fee</div>
+                        <div class="fee-session">Academic Session: 2026/2027</div>
+                    </div>
+                    <div class="status-badge">Not Generated</div>
+                </div>
+
+                <div class="amount-box">
+                    <div class="amount-label">AMOUNT</div>
+                    <div class="amount-value">NGN 140,100.00</div>
+                </div>
+
+                <div class="card-footer">
+                    <button class="rrr-btn">📄 Generate RRR</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
